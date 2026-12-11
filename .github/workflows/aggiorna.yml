@@ -1,0 +1,29 @@
+name: Aggiorna l'elenco
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: aggiorna
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Costruisci l'elenco dalle fonti pubbliche
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 archivio.py --lavoro "$RUNNER_TEMP/lavoro" --uscita "$RUNNER_TEMP/vulnerabilita.json"
+      - name: Controlla che sia completo
+        run: python3 controlla.py vulnerabilita.json "$RUNNER_TEMP/vulnerabilita.json"
+      - name: Pubblica
+        run: |
+          cp "$RUNNER_TEMP/vulnerabilita.json" vulnerabilita.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vulnerabilita.json
+          git diff --cached --quiet || git commit -m "Elenco del $(date -u +%F)"
+          git push
