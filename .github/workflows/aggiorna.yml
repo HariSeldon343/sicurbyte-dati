@@ -27,3 +27,23 @@ jobs:
           git add vulnerabilita.json
           git diff --cached --quiet || git commit -m "Elenco del $(date -u +%F)"
           git push
+
+  # Da solo: se l'elenco degli indirizzi non arriva, quello delle vulnerabilità si pubblica lo stesso.
+  indirizzi:
+    needs: aggiorna
+    if: "!cancelled()"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Scarica gli indirizzi usati negli attacchi
+        run: python3 indirizzi.py indirizzi.txt
+      - name: Pubblica
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add indirizzi.txt
+          git diff --cached --quiet || git commit -m "Indirizzi del $(date -u +%F)"
+          git push

@@ -16,6 +16,8 @@ FIRST, Exploit Prediction Scoring System (EPSS), https://www.first.org/epss
 
 Microsoft Security Update Guide, https://msrc.microsoft.com/update-guide
 
+Gli indirizzi usati negli attacchi vengono da IPsum, https://github.com/stamparm/ipsum, pubblicato nel pubblico dominio con la licenza Unlicense.
+
 Le date di fine del supporto vengono dai produttori e, in parte, da endoflife.date, https://endoflife.date
 
 Copyright 2020 endoflife.date contributors
