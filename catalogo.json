@@ -88,7 +88,6 @@
     {"id": "bitdefender", "nome": "Bitdefender", "app": "^bitdefender total security", "cve": "^bitdefender/total security$"},
     {"id": "brave", "nome": "Brave", "app": "^brave$", "cve": "^google/chrome$", "dal": "2026-03-01", "filtro": "chromium", "winget": "Brave.Brave", "parziale": true, "esposto": true},
     {"id": "smart-connect", "nome": "Smart Connect", "app": "^smart connect$", "cve": "^lenovo/smart connect$", "winget": "Motorola.ReadyForAssistant"},
-    {"id": "armoury-crate", "nome": "ASUS Armoury Crate", "app": "^armoury crate service$", "cve": "^asus/armoury crate$"},
     {"id": "aura-wallpaper", "nome": "ASUS Aura Wallpaper Service", "app": "^aura wallpaper service$", "cve": "^asus/aura wallpaper service$"},
     {"id": "legion-space", "nome": "Lenovo Legion Space", "app": "^legion space$", "cve": "^lenovo/legion space for legion pc$"},
     {"id": "logi-options", "nome": "Logi Options+", "app": "^logi options\\+$", "cve": "^logitech/logi options\\+$", "winget": "Logitech.OptionsPlus"},

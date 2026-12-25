@@ -11,6 +11,10 @@ def controlla(vecchio, nuovo, oggi):
     giorni = lambda x: (oggi - dt.date.fromisoformat(x)).days
     if not 0 <= giorni(nuovo["data"]) <= 1:
         no.append(f"la data è {nuovo['data']}")
+    nomi = [p["id"] for p in nuovo["prodotti"]]
+    doppi = sorted({x for x in nomi if nomi.count(x) > 1})
+    if doppi:
+        no.append(f"compaiono due volte: {', '.join(doppi)}")
     quante = lambda a: {p["id"]: sum(len(g["cve"]) for g in p["gruppi"]) for p in a["prodotti"]}
     prima, dopo = quante(vecchio), quante(nuovo)
     mancano = prima.keys() - dopo.keys()
